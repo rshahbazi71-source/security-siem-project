@@ -538,4 +538,37 @@ with tab3:
         malicious_ips = threats_df["ip"].unique().tolist()
         commands = []
         
-        for
+        for ip in malicious_ips:
+            if "Windows" in target_os:
+                cmd = f"New-NetFirewallRule -DisplayName 'SIEM_Block_{ip}' -Direction Inbound -RemoteAddress {ip} -Action Block"
+                commands.append(cmd)
+            elif "UFW" in target_os:
+                commands.append(f"sudo ufw deny from {ip} to any")
+            else:
+                commands.append(f"sudo iptables -A INPUT -s {ip} -j DROP")
+                
+        script_text = "\n".join(commands)
+        st.code(script_text, language="powershell" if "Windows" in target_os else "bash")
+        
+        st.download_button(
+            label="📥 دانلود فایل اسکریپت مسدودسازی فایروال",
+            data=script_text,
+            file_name="block_attackers.ps1" if "Windows" in target_os else "block_attackers.sh",
+            mime="text/plain"
+        )
+    else:
+        st.success("هیچ IP مهاجمی برای مسدودسازی وجود ندارد.")
+
+with tab4:
+    st.markdown("### 📑 کاوشگر کامل رویدادها (Log Explorer)")
+    filter_option = st.selectbox("فیلتر نمایش لاگ‌ها:", ["فقط تهدیدات و ناهنجاری‌ها", "تمام ترافیک شبکه"])
+    view_df = threats_df if filter_option == "فقط تهدیدات و ناهنجاری‌ها" else df
+    st.dataframe(view_df.drop(columns=["time_bucket"], errors="ignore"), use_container_width=True)
+    
+    csv_data = view_df.to_csv(index=False).encode("utf-8")
+    st.download_button(
+        label="📊 دانلود گزارش کامل تحلیلی (CSV / Excel)",
+        data=csv_data,
+        file_name=f"SIEM_Security_Report_{datetime.now().strftime('%Y%m%d_%H%M')}.csv",
+        mime="text/csv"
+    )
