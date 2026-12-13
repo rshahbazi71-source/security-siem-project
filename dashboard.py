@@ -20,33 +20,46 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    /* پس‌زمینه اصلی تیره سرمه‌ای مشابه Splunk */
+    /* ۱. پس‌زمینه اصلی تیره سرمه‌ای مشابه Splunk */
     .stApp {
         background: linear-gradient(135deg, #0b132b 0%, #162238 50%, #0f172a 100%);
         color: #f8fafc;
     }
 
-    /* تیره و هماهنگ کردن سایدبار سمت چپ */
+    /* ۲. تیره کردن کامل سایدبار، دکمه‌ها و کادرهای انتخاب */
     [data-testid="stSidebar"] {
         background-color: #0f172a !important;
         border-right: 1px solid rgba(255, 255, 255, 0.12);
     }
-    [data-testid="stSidebar"] * {
+    [data-testid="stSidebar"] label, 
+    [data-testid="stSidebar"] span, 
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] h2 {
         color: #f1f5f9 !important;
     }
-    [data-testid="stSidebar"] .stSelectbox div[data-baseweb="select"] > div {
+    [data-testid="stSidebar"] button {
+        background-color: #1e293b !important;
+        color: #38bdf8 !important;
+        border: 1px solid #38bdf8 !important;
+    }
+    [data-testid="stSidebar"] button:hover {
+        background-color: #38bdf8 !important;
+        color: #0b132b !important;
+    }
+    [data-testid="stSidebar"] [data-baseweb="select"] > div {
         background-color: #1e293b !important;
         color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
     }
 
-    /* تیره کردن جدول داده‌ها (DataFrame) */
-    [data-testid="stDataFrame"] {
-        background-color: rgba(17, 25, 40, 0.9) !important;
-        border-radius: 8px;
-        padding: 4px;
+    /* ۳. اصلاح جهت متون فارسی (RTL) تا پرانتزها جابه‌جا نشوند */
+    h1, h2, h3, h4 {
+        direction: rtl;
+        text-align: right;
+        color: #f8fafc !important;
     }
-    
-    /* استایل کارت‌های KPI مشابه بخش Summary در Splunk */
+
+    /* ۴. استایل کارت‌های KPI مشابه بخش Summary در Splunk */
     .splunk-card {
         background-color: rgba(17, 25, 40, 0.85);
         border: 1px solid rgba(255, 255, 255, 0.12);
@@ -79,7 +92,7 @@ st.markdown("""
     .text-orange { color: #f59e0b; }
     .text-blue { color: #38bdf8; }
 
-    /* استایل هدر بالای صفحه */
+    /* ۵. استایل هدر بالای صفحه */
     .splunk-header {
         display: flex;
         justify-content: space-between;
@@ -100,20 +113,29 @@ st.markdown("""
         color: #10b981;
     }
     
-    /* استایل واضح و خوانای تب‌ها */
+    /* ۶. خوانا کردن کامل عنوان هر ۴ تب (فعال و غیرفعال) */
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
-        background-color: rgba(15, 23, 42, 0.85);
+        background-color: rgba(15, 23, 42, 0.9);
         padding: 6px;
         border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.15);
     }
-    .stTabs [data-baseweb="tab"] {
-        color: #e2e8f0 !important;
-        font-weight: 600;
-        border-radius: 6px;
-        padding: 8px 16px;
+    .stTabs [data-baseweb="tab"] p {
+        color: #f1f5f9 !important;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
     }
+    .stTabs [aria-selected="true"] {
+        background-color: #10b981 !important;
+        border-radius: 6px !important;
+    }
+    .stTabs [aria-selected="true"] p {
+        color: #0b132b !important;
+        font-weight: 800 !important;
+    }
+</style>
+""", unsafe_allow_html=True)
     .stTabs [aria-selected="true"] {
         background-color: #10b981 !important;
         color: #0b132b !important;
