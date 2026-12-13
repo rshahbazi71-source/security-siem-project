@@ -441,7 +441,7 @@ with tab1:
             st.dataframe(display_incidents, use_container_width=True, height=250)
 
     with right_col:
-        st.markdown("#### 🎯 توزیع تهدیدات و نرخ سلامت ترافیک (Threat Distribution & Traffic Health)")
+        st.markdown("#### 🎯 توزیع تهدیدات و نرخ سلامت ترافیک (Threat & Traffic Health)")
         g1, g2 = st.columns(2)
         
         with g1:
