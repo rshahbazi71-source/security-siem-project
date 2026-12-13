@@ -25,6 +25,26 @@ st.markdown("""
         background: linear-gradient(135deg, #0b132b 0%, #162238 50%, #0f172a 100%);
         color: #f8fafc;
     }
+
+    /* تیره و هماهنگ کردن سایدبار سمت چپ */
+    [data-testid="stSidebar"] {
+        background-color: #0f172a !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    [data-testid="stSidebar"] * {
+        color: #f1f5f9 !important;
+    }
+    [data-testid="stSidebar"] .stSelectbox div[data-baseweb="select"] > div {
+        background-color: #1e293b !important;
+        color: #ffffff !important;
+    }
+
+    /* تیره کردن جدول داده‌ها (DataFrame) */
+    [data-testid="stDataFrame"] {
+        background-color: rgba(17, 25, 40, 0.9) !important;
+        border-radius: 8px;
+        padding: 4px;
+    }
     
     /* استایل کارت‌های KPI مشابه بخش Summary در Splunk */
     .splunk-card {
@@ -64,7 +84,7 @@ st.markdown("""
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 10px 20px;
+        padding: 12px 20px;
         background-color: rgba(15, 23, 42, 0.9);
         border-bottom: 2px solid #10b981;
         border-radius: 6px;
@@ -80,15 +100,16 @@ st.markdown("""
         color: #10b981;
     }
     
-    /* استایل تب‌ها */
+    /* استایل واضح و خوانای تب‌ها */
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
-        background-color: rgba(15, 23, 42, 0.6);
+        background-color: rgba(15, 23, 42, 0.85);
         padding: 6px;
         border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
     }
     .stTabs [data-baseweb="tab"] {
-        color: #cbd5e1;
+        color: #e2e8f0 !important;
         font-weight: 600;
         border-radius: 6px;
         padding: 8px 16px;
@@ -96,6 +117,7 @@ st.markdown("""
     .stTabs [aria-selected="true"] {
         background-color: #10b981 !important;
         color: #0b132b !important;
+        font-weight: 800 !important;
     }
 </style>
 """, unsafe_allow_html=True)
